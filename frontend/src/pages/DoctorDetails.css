@@ -1,0 +1,270 @@
+```css
+.doctor-details-page {
+  min-height: 100vh;
+  background: #f8fbfc;
+  color: #203047;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.details-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+  box-shadow: 0 2px 12px #00000008;
+}
+
+.details-logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #087f8c;
+  text-decoration: none;
+}
+
+.details-navbar div {
+  display: flex;
+  gap: 25px;
+}
+
+.details-navbar div a {
+  text-decoration: none;
+  color: #344054;
+  font-weight: 600;
+}
+
+/* CONTAINER */
+.details-container {
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 0 25px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #087f8c;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* DOCTOR PROFILE */
+.doctor-profile {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 40px;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px #00000008;
+}
+
+.doctor-profile > img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+}
+
+.doctor-profile-info {
+  padding: 10px 0;
+}
+
+.details-specialty {
+  display: inline-block;
+  padding: 8px 13px;
+  color: #087f8c;
+  background: #e8f8f8;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.doctor-profile-info h1 {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+.details-description {
+  color: #718096;
+  line-height: 1.8;
+}
+
+.details-facts {
+  margin-top: 25px;
+}
+
+.details-facts p {
+  margin: 15px 0;
+  color: #526475;
+}
+
+.details-price {
+  color: #087f8c;
+  margin-top: 25px;
+  font-size: 24px;
+}
+
+/* BOOKING SECTION */
+.booking-section {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 45px;
+  margin-top: 35px;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px #00000008;
+}
+
+.booking-section h2 {
+  font-size: 27px;
+  margin: 18px 0;
+}
+
+.booking-section > div > p {
+  color: #718096;
+  line-height: 1.6;
+}
+
+/* BOOKING FORM */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-form label {
+  font-weight: 600;
+  color: #344054;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce5e8;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #203047;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  opacity: 1;
+}
+
+.booking-form input::placeholder,
+.booking-form textarea::placeholder {
+  color: #718096;
+  opacity: 1;
+}
+
+.booking-form select option {
+  color: #203047;
+  background-color: #ffffff;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  outline: none;
+  border-color: #087f8c;
+  box-shadow: 0 0 0 3px #087f8c20;
+}
+
+.booking-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* BOOKING BUTTON */
+.booking-btn {
+  margin-top: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #087f8c;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.booking-btn:hover {
+  background: #066570;
+}
+
+.booking-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* BOOKING MESSAGE */
+.booking-message {
+  padding: 13px;
+  background: #e8f8f8;
+  color: #087f8c;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+/* DOCTOR NOT FOUND */
+.doctor-not-found {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.doctor-not-found a {
+  color: #087f8c;
+}
+
+/* FOOTER */
+.details-footer {
+  margin-top: 70px;
+  padding: 30px;
+  background: #163b46;
+  color: white;
+  text-align: center;
+}
+
+.details-footer h3 {
+  color: #65d5d2;
+}
+
+.details-footer p {
+  color: #d3e2e5;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 750px) {
+  .details-navbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .details-navbar div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .doctor-profile,
+  .booking-section {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-profile > img {
+    height: 300px;
+  }
+
+  .doctor-profile-info h1 {
+    font-size: 26px;
+  }
+
+  .booking-section {
+    padding: 22px;
+  }
+}

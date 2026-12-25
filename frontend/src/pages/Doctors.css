@@ -1,0 +1,259 @@
+
+.doctors-page {
+  min-height: 100vh;
+  background: #f8fbfc;
+  color: #203047;
+  font-family: Arial, sans-serif;
+}
+
+.doctors-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+  box-shadow: 0 2px 12px #00000008;
+}
+
+.doctors-logo {
+  color: #087f8c;
+  font-size: 26px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.doctors-navbar div {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.doctors-navbar a {
+  color: #344054;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.doctors-navbar .doctors-register {
+  background: #087f8c;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+}
+
+.doctors-hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #eaf8f8;
+}
+
+.doctors-hero span {
+  color: #087f8c;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.doctors-hero h1 {
+  font-size: 38px;
+  margin: 18px 0;
+}
+
+.doctors-hero p {
+  color: #667085;
+  line-height: 1.6;
+}
+
+.doctors-container {
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 0 25px;
+}
+
+.doctors-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.doctors-filters input,
+.doctors-filters select {
+  padding: 15px;
+  border: 1px solid #dce5e8;
+  border-radius: 9px;
+  background: white;
+  font-size: 15px;
+}
+
+.doctors-filters input {
+  flex: 1;
+}
+
+.doctors-filters select {
+  min-width: 210px;
+}
+
+.doctors-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.doctors-results h2 {
+  font-size: 24px;
+}
+
+.doctors-results p {
+  color: #718096;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.doctor-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #edf0f3;
+  box-shadow: 0 4px 18px #00000008;
+  transition: 0.3s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #00000012;
+}
+
+.doctor-card > img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.doctor-card-content {
+  padding: 22px;
+}
+
+.doctor-specialty {
+  display: inline-block;
+  color: #087f8c;
+  background: #e8f8f8;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.doctor-card h3 {
+  margin: 15px 0 10px;
+}
+
+.doctor-card-content > p {
+  color: #718096;
+  line-height: 1.6;
+  min-height: 48px;
+}
+
+.doctor-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0;
+  color: #667085;
+  font-size: 13px;
+}
+
+.doctor-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #edf0f3;
+  padding-top: 17px;
+}
+
+.doctor-card-bottom strong {
+  color: #087f8c;
+  font-size: 19px;
+}
+
+.doctor-card-bottom a {
+  color: white;
+  background: #087f8c;
+  text-decoration: none;
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.no-doctors {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.no-doctors p {
+  color: #718096;
+}
+
+.doctors-footer {
+  text-align: center;
+  background: #163b46;
+  color: white;
+  padding: 30px;
+  margin-top: 70px;
+}
+
+.doctors-footer h3 {
+  color: #65d5d2;
+}
+
+.doctors-footer p {
+  color: #d3e2e5;
+}
+
+@media (max-width: 900px) {
+  .doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .doctors-navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .doctors-navbar div {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .doctors-filters {
+    flex-direction: column;
+  }
+
+  .doctors-filters select {
+    min-width: 0;
+  }
+
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctors-results {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .doctors-hero h1 {
+    font-size: 29px;
+  }
+}
