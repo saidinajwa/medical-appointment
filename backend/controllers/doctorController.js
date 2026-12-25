@@ -61,6 +61,158 @@ const getDoctorById = async (req, res) => {
   }
 };
 
+// GET : Afficher le profil du médecin connecté
+const getMyDoctorProfile = async (req, res) => {
+  try {
+    const doctor = await Doctor.findOne({ user: req.user._id })
+      .populate("user", "firstName lastName email phone profileImage")
+      .populate("services", "name category price duration");
+
+    if (!doctor) {
+      return res.status(404).json({
+        success: false,
+        message: "Profil médecin introuvable.",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      doctor,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Erreur lors de la récupération du profil médecin.",
+      error: error.message,
+    });
+  }
+};
+
+// PUT : Modifier le profil du médecin connecté
+const updateMyDoctorProfile = async (req, res) => {
+  try {
+    const {
+      firstName,
+      lastName,
+      phone,
+      bio,
+      experience,
+      consultationFee,
+      services,
+      isAvailable,
+    } = req.body;
+
+    // Récupérer le profil du médecin connecté
+    const doctor = await Doctor.findOne({ user: req.user._id });
+
+    if (!doctor) {
+      return res.status(404).json({
+        success: false,
+        message: "Profil médecin introuvable.",
+      });
+    }
+
+    // Vérifier les informations professionnelles avant toute modification
+    if (
+      experience !== undefined &&
+      (!Number.isFinite(Number(experience)) || Number(experience) < 0)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Expérience invalide.",
+      });
+    }
+
+    if (
+      consultationFee !== undefined &&
+      (!Number.isFinite(Number(consultationFee)) ||
+        Number(consultationFee) < 0)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Tarif invalide.",
+      });
+    }
+
+    if (services !== undefined) {
+      if (
+        !Array.isArray(services) ||
+        !services.every((id) => mongoose.Types.ObjectId.isValid(id))
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Liste des services invalide.",
+        });
+      }
+
+      const count = await Service.countDocuments({
+        _id: { $in: services },
+        isActive: true,
+      });
+
+      if (count !== services.length) {
+        return res.status(400).json({
+          success: false,
+          message: "Un ou plusieurs services sont invalides ou désactivés.",
+        });
+      }
+    }
+
+    if (
+      isAvailable !== undefined &&
+      typeof isAvailable !== "boolean"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Disponibilité invalide.",
+      });
+    }
+
+    // Modifier les informations personnelles
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "Utilisateur introuvable.",
+      });
+    }
+
+    if (firstName !== undefined) user.firstName = firstName;
+    if (lastName !== undefined) user.lastName = lastName;
+    if (phone !== undefined) user.phone = phone;
+
+    await user.save();
+
+    // Modifier les informations professionnelles
+    if (bio !== undefined) doctor.bio = bio;
+    if (experience !== undefined) doctor.experience = Number(experience);
+    if (consultationFee !== undefined) {
+      doctor.consultationFee = Number(consultationFee);
+    }
+    if (services !== undefined) doctor.services = services;
+    if (isAvailable !== undefined) doctor.isAvailable = isAvailable;
+
+    await doctor.save();
+
+    const updatedDoctor = await Doctor.findById(doctor._id)
+      .populate("user", "firstName lastName email phone profileImage")
+      .populate("services", "name category price duration");
+
+    res.status(200).json({
+      success: true,
+      message: "Profil médecin modifié avec succès.",
+      doctor: updatedDoctor,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Erreur lors de la modification du profil médecin.",
+      error: error.message,
+    });
+  }
+};
+
 // POST : Ajouter un médecin
 const createDoctor = async (req, res) => {
   try {
@@ -173,7 +325,7 @@ const createDoctor = async (req, res) => {
   }
 };
 
-// PUT : Modifier un médecin
+// PUT : Modifier un médecin (administrateur)
 const updateDoctor = async (req, res) => {
   try {
     const { id } = req.params;
@@ -288,9 +440,7 @@ const updateDoctor = async (req, res) => {
 // DELETE : Désactiver un médecin
 const deleteDoctor = async (req, res) => {
   try {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
       return res.status(400).json({
         success: false,
         message: "Identifiant médecin invalide.",
@@ -298,7 +448,7 @@ const deleteDoctor = async (req, res) => {
     }
 
     const doctor = await Doctor.findByIdAndUpdate(
-      id,
+      req.params.id,
       { isAvailable: false },
       { new: true, runValidators: true }
     )
@@ -329,6 +479,8 @@ const deleteDoctor = async (req, res) => {
 module.exports = {
   getDoctors,
   getDoctorById,
+  getMyDoctorProfile,
+  updateMyDoctorProfile,
   createDoctor,
   updateDoctor,
   deleteDoctor,

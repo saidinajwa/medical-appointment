@@ -5,6 +5,8 @@ const router = express.Router();
 const {
   getDoctors,
   getDoctorById,
+  getMyDoctorProfile,
+  updateMyDoctorProfile,
   createDoctor,
   updateDoctor,
   deleteDoctor,
@@ -15,6 +17,23 @@ const { authorizeRoles } = require("../middlewares/roleMiddleware");
 
 // Routes publiques
 router.get("/", getDoctors);
+
+// Routes réservées au médecin connecté
+router.get(
+  "/me",
+  protect,
+  authorizeRoles("doctor"),
+  getMyDoctorProfile
+);
+
+router.put(
+  "/me",
+  protect,
+  authorizeRoles("doctor"),
+  updateMyDoctorProfile
+);
+
+// Route publique : afficher un médecin par ID
 router.get("/:id", getDoctorById);
 
 // Routes réservées à l'administrateur
